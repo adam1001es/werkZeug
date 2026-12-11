@@ -1,13 +1,14 @@
 # werkZeug 🧰
 
-**Dein digitaler Werkzeugkasten im Browser:** 20 Werkzeuge für Medien, Social Media, Storytelling, Texte, Unterricht und Alltag.
+**Dein digitaler Werkzeugkasten im Browser:** 21 Werkzeuge für Medien, Social Media, Storytelling, Texte, Unterricht und Alltag.
 Alles läuft direkt im Browser – keine Anmeldung, kein Server, **deine Daten bleiben auf deinem Gerät**. Installierbar als App (PWA) und offline nutzbar.
 
 ## Werkzeuge
 
 | Bereich | Werkzeug | Was es kann |
 |---|---|---|
-| 🎬 Medien & Musik | 🎛️ Musik-Mixer | 2 Decks, Wellenform, EQ (Höhen/Mitten/Bässe), Tempo, Cue, Loop, Crossfader, Auto-Überblendung, Sound-Pads, Mix aufnehmen → MP3 |
+| 🎬 Medien & Musik | 🎚️ DJ-Mix | Mixtape aus zwei Songs: Übergang aus Effekten, Scratches und Beats, Spuren-Editor, Export als MP3 (eigene Vollbild-Seite unter `djmix/`) |
+| | 🎛️ Musik-Mixer | 2 Decks, Wellenform, EQ (Höhen/Mitten/Bässe), Tempo, Cue, Loop, Crossfader, Auto-Überblendung, Sound-Pads, Mix aufnehmen → MP3 |
 | | 🎧 MP3-Konverter | Ton aus Videos holen, schneiden, ein-/ausblenden, normalisieren → MP3 oder WAV |
 | | ⬇️ Datei-Downloader | Dateien von direkten Links speichern (mit Fortschritt & Verlauf) |
 | | 🖼️ Bild-Studio | Zuschneiden für Instagram, Story/Reel, YouTube-Thumbnail u. v. m., Filter, Text aufs Bild, JPG/PNG/WebP |
@@ -45,3 +46,4 @@ Es gibt keinen Build-Schritt – reines HTML, CSS und JavaScript.
 
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) von Kazuhiko Arase – MIT-Lizenz (`vendor/qrcode.js`)
 - [lamejs](https://github.com/zhuker/lamejs) – MP3-Encoder auf Basis von [LAME](https://lame.sourceforge.io), LGPL (`vendor/lame.min.js`, Lizenz in `vendor/LICENSE-lamejs.txt`)
+- [Archivo](https://github.com/Omnibus-Type/Archivo) (Schrift im DJ-Mix) – SIL Open Font License 1.1 (`djmix/fonts/`)

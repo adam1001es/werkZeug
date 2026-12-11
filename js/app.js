@@ -143,7 +143,7 @@
       const list = tools.filter(t => t.cat === c.id);
       if (!list.length) continue;
       html += `<div class="nav-group"><div class="nav-group-title">${esc(c.name)}</div>`;
-      for (const t of list) html += `<a class="nav-link" href="#/${t.id}" data-id="${t.id}"><span class="ico">${t.ico}</span>${esc(t.name)}</a>`;
+      for (const t of list) html += `<a class="nav-link" href="${t.href || '#/' + t.id}" data-id="${t.id}"><span class="ico">${t.ico}</span>${esc(t.name)}</a>`;
       html += `</div>`;
     }
     nav.innerHTML = html;
@@ -151,7 +151,7 @@
 
   function toolCard(t, favs) {
     const on = favs.includes(t.id);
-    return `<a class="tool-card" href="#/${t.id}">
+    return `<a class="tool-card" href="${t.href || '#/' + t.id}">
       <button class="fav ${on ? 'on' : ''}" data-fav="${t.id}" title="${on ? 'Von Favoriten entfernen' : 'Zu Favoriten'}" aria-label="Favorit" type="button">${on ? '★' : '☆'}</button>
       <span class="ico">${t.ico}</span><b>${esc(t.name)}</b></a>`;
   }
@@ -234,7 +234,7 @@
       if (e.key === 'Enter') {
         const q = search.value.trim().toLowerCase();
         const hit = tools.find(t => (t.name + ' ' + t.desc + ' ' + (t.keywords || '')).toLowerCase().includes(q));
-        if (hit) { search.value = ''; location.hash = '#/' + hit.id; }
+        if (hit) { search.value = ''; if (hit.href) location.href = hit.href; else location.hash = '#/' + hit.id; }
       }
     });
     document.addEventListener('keydown', e => {

@@ -1,9 +1,11 @@
 /* werkZeug Service Worker – macht die App offline nutzbar (Netz zuerst, sonst Cache) */
-const CACHE = 'werkzeug-v3';
+const CACHE = 'werkzeug-v4';
 const FILES = [
   './', './index.html', './css/style.css', './js/app.js', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './vendor/qrcode.js', './vendor/lame.min.js',
+  './djmix/', './djmix/index.html', './djmix/fonts/archivo-latin.woff2', './djmix/fonts/archivo-latin-ext.woff2',
+  './js/tools/djmix.js',
   "./js/tools/backup.js",
   "./js/tools/bild.js",
   "./js/tools/content.js",
