@@ -1,0 +1,10 @@
+/* Schriften für Grafik & Video – alle unter SIL Open Font License 1.1 (siehe fonts/OFL.txt) */
+@font-face { font-family: "Anton"; src: url(../fonts/anton.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bebas Neue"; src: url(../fonts/bebas-neue.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pacifico"; src: url(../fonts/pacifico.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url(../fonts/permanent-marker.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lobster"; src: url(../fonts/lobster.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(../fonts/caveat.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(../fonts/montserrat.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url(../fonts/playfair-display.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url(../fonts/oswald.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }

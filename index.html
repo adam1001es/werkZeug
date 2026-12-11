@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>werkZeug – dein digitaler Werkzeugkasten</title>
-  <meta name="description" content="Alle Werkzeuge an einem Ort: QR-Codes, Musik-Mixer, MP3-Konverter, Bild-Studio, Text-Werkstatt, Notizen, Links, Unterricht und Alltag.">
+  <meta name="description" content="Alle Werkzeuge an einem Ort: Design- und Video-Studio, Text-zu-Video, GIFs, Sticker, QR-Codes, DJ-Mix, MP3-Konverter, Text-Werkstatt, Notizen, Links, Unterricht und Alltag.">
   <meta name="theme-color" content="#4f46e5">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fonts.css">
   <script>
     (function () {
       try {
@@ -47,13 +48,22 @@
   <div id="toasts" class="toasts" aria-live="polite"></div>
 
   <script src="vendor/qrcode.js"></script>
+  <script src="vendor/gifenc.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/tools/design.js"></script>
+  <script src="js/tools/video.js"></script>
+  <script src="js/tools/textvideo.js"></script>
+  <script src="js/tools/gif.js"></script>
+  <script src="js/tools/sticker.js"></script>
+  <script src="js/tools/collage.js"></script>
+  <script src="js/tools/bild.js"></script>
+  <script src="js/tools/formate.js"></script>
   <script src="js/tools/qr.js"></script>
   <script src="js/tools/djmix.js"></script>
   <script src="js/tools/mixer.js"></script>
   <script src="js/tools/konverter.js"></script>
   <script src="js/tools/downloader.js"></script>
-  <script src="js/tools/bild.js"></script>
   <script src="js/tools/recorder.js"></script>
   <script src="js/tools/text.js"></script>
   <script src="js/tools/schreiber.js"></script>

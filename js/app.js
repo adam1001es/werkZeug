@@ -3,6 +3,7 @@
   'use strict';
 
   const CATEGORIES = [
+    { id: 'create', name: 'Content erstellen' },
     { id: 'medien', name: 'Medien & Musik' },
     { id: 'social', name: 'Social Media', ico: '📱' },
     { id: 'text', name: 'Text & Schreiben', ico: '✍️' },

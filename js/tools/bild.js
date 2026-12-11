@@ -1,6 +1,6 @@
 /* Bild-Studio: Social-Media-Formate, Filter, Text, Export */
 W.register({
-  id: 'bild', cat: 'medien', ico: '🖼️', name: 'Bild-Studio',
+  id: 'bild', cat: 'create', ico: '🖼️', name: 'Foto-Editor',
   desc: 'Fotos zuschneiden für Instagram, Story, YouTube – mit Filtern, Text & Komprimierung.',
   keywords: 'foto bild zuschneiden filter instagram story thumbnail komprimieren webp jpg png größe ändern',
   render(el) {

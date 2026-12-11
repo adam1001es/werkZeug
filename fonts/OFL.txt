@@ -1,0 +1,15 @@
+Die Schriften in diesem Ordner stehen unter der SIL Open Font License, Version 1.1
+(https://openfontlicense.org). Sie stammen aus Google Fonts:
+
+- Anton – Copyright The Anton Project Authors
+- Bebas Neue – Copyright Dharma Type
+- Caveat – Copyright The Caveat Project Authors
+- Lobster – Copyright The Lobster Project Authors
+- Montserrat – Copyright The Montserrat Project Authors
+- Oswald – Copyright The Oswald Project Authors
+- Pacifico – Copyright The Pacifico Project Authors
+- Permanent Marker – Copyright Font Diner
+- Playfair Display – Copyright The Playfair Project Authors
+
+Die Schriften dürfen frei verwendet, weitergegeben und in Software eingebettet werden.
+Sie dürfen nicht allein verkauft werden.

@@ -1,9 +1,10 @@
 /* werkZeug Service Worker – macht die App offline nutzbar (Netz zuerst, sonst Cache) */
-const CACHE = 'werkzeug-v6';
+const CACHE = 'werkzeug-v7';
 const FILES = [
   './', './index.html', './css/style.css', './js/app.js', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './vendor/qrcode.js', './vendor/lame.min.js',
+  './css/fonts.css', './js/stage.js', './vendor/gifenc.js', './fonts/anton.woff2', './fonts/bebas-neue.woff2', './fonts/caveat.woff2', './fonts/lobster.woff2', './fonts/montserrat.woff2', './fonts/oswald.woff2', './fonts/pacifico.woff2', './fonts/permanent-marker.woff2', './fonts/playfair-display.woff2', './js/tools/design.js', './js/tools/video.js', './js/tools/textvideo.js', './js/tools/gif.js', './js/tools/sticker.js', './js/tools/collage.js', './js/tools/formate.js',
   './djmix/', './djmix/index.html', './djmix/fonts/archivo-latin.woff2', './djmix/fonts/archivo-latin-ext.woff2',
   './js/tools/djmix.js',
   "./js/tools/backup.js",
