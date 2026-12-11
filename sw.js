@@ -1,5 +1,5 @@
 /* werkZeug Service Worker – macht die App offline nutzbar (Netz zuerst, sonst Cache) */
-const CACHE = 'werkzeug-v4';
+const CACHE = 'werkzeug-v5';
 const FILES = [
   './', './index.html', './css/style.css', './js/app.js', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
@@ -10,7 +10,6 @@ const FILES = [
   "./js/tools/bild.js",
   "./js/tools/content.js",
   "./js/tools/downloader.js",
-  "./js/tools/farben.js",
   "./js/tools/klasse.js",
   "./js/tools/konverter.js",
   "./js/tools/links.js",
@@ -21,7 +20,6 @@ const FILES = [
   "./js/tools/rechner.js",
   "./js/tools/recorder.js",
   "./js/tools/schreiber.js",
-  "./js/tools/story.js",
   "./js/tools/teleprompter.js",
   "./js/tools/text.js",
   "./js/tools/timer.js",

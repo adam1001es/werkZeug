@@ -4,7 +4,7 @@
 
   const CATEGORIES = [
     { id: 'medien', name: 'Medien & Musik' },
-    { id: 'social', name: 'Social Media & Storytelling', ico: '📱' },
+    { id: 'social', name: 'Social Media', ico: '📱' },
     { id: 'text', name: 'Text & Schreiben', ico: '✍️' },
     { id: 'orga', name: 'Organisation', ico: '🗂️' },
     { id: 'schule', name: 'Unterricht', ico: '🎓' },

@@ -1,6 +1,6 @@
 # werkZeug 🧰
 
-**Dein digitaler Werkzeugkasten im Browser:** 21 Werkzeuge für Medien, Social Media, Storytelling, Texte, Unterricht und Alltag.
+**Dein digitaler Werkzeugkasten im Browser:** 19 Werkzeuge für Medien, Social Media, Texte, Unterricht und Alltag.
 Alles läuft direkt im Browser – keine Anmeldung, kein Server, **deine Daten bleiben auf deinem Gerät**. Installierbar als App (PWA) und offline nutzbar.
 
 ## Werkzeuge
@@ -13,11 +13,9 @@ Alles läuft direkt im Browser – keine Anmeldung, kein Server, **deine Daten b
 | | ⬇️ Datei-Downloader | Dateien von direkten Links speichern (mit Fortschritt & Verlauf) |
 | | 🖼️ Bild-Studio | Zuschneiden für Instagram, Story/Reel, YouTube-Thumbnail u. v. m., Filter, Text aufs Bild, JPG/PNG/WebP |
 | | 🎙️ Sprach-Rekorder | Voiceover, Podcast, Sprachnotizen → MP3/WAV |
-| 📱 Social Media & Storytelling | 🔳 QR-Code-Ersteller | Link, Text, WLAN, Kontakt (vCard), E-Mail, Telefon; Farben, Logo, PNG/SVG |
+| 📱 Social Media | 🔳 QR-Code-Ersteller | Link, Text, WLAN, Kontakt (vCard), E-Mail, Telefon; Farben, Logo, PNG/SVG |
 | | 📜 Teleprompter | Automatisch laufender Text, Tempo, Schriftgröße, Spiegeln, Vollbild |
 | | 📅 Content-Planer | Kanban-Board von Idee bis veröffentlicht, Plattform/Format/Datum, CSV-Export |
-| | 🎬 Story & Storyboard | Pixar Story Spine, 3-Akt, Heldenreise u. a. + Szenen-Storyboard mit Zeiten |
-| | 🎨 Farbpaletten | Harmonische Paletten, Farben sperren, Kontrast-Check (WCAG) |
 | ✍️ Text & Schreiben | 📝 Text-Werkstatt | Verbessern, Kürzen, Füllwörter, Lesbarkeit, Zeichen-Limits je Plattform |
 | | 🖋️ Text-Schreiber | Vorlagen: Caption, YouTube, Reel-Skript, Elternbrief, E-Mail, Einladung … + Hook-Ideen |
 | 🗂️ Organisation | 🗒️ Notizen | Suche, Farben, Anheften, Export |
