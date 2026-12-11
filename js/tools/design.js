@@ -14,11 +14,11 @@ W.register({
         <div class="card stack">
           <div class="row">
             <select id="fmt" style="flex:1;min-width:0">${W.FORMATS.map((f, i) => `<option value="${i}">${f.name} · ${f.ratio}</option>`).join('')}</select>
-            <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe"> Zonen</label>
+            <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe" data-quick="Zonen"> Zonen</label>
           </div>
           <div class="row">
             <select id="type" style="width:auto"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select>
-            <button class="btn" id="save" data-quick="⬇" data-qtitle="Speichern" type="button">⬇ Speichern</button>
+            <button class="btn" id="save" data-quick="Speichern" data-qmain type="button">⬇ Speichern</button>
             <button class="btn ghost" id="saveAll" type="button" hidden>⬇ Alle Seiten</button>
             <button class="btn ghost" id="share" type="button" hidden>Teilen</button>
           </div>

@@ -411,12 +411,18 @@ table.simple td.num, table.simple th.num { text-align: right; font-variant-numer
   .studio-stage .timeline > * { width: auto !important; flex: 0 0 auto; }
   .studio-stage .timeline input[type=range] { flex: 1 1 auto; min-width: 0; }
   .studio-stage #pages { margin-top: .4rem !important; flex-wrap: nowrap; overflow-x: auto; }
-  .stage-row { display: flex; flex-direction: column; gap: .4rem; }
-  .stage-quick { display: flex; gap: .3rem; justify-content: flex-end; }
-  /* Hochformat: schmale Icon-Leiste rechts, Vorschau so groß wie möglich */
-  .studio-stage.narrow .stage-row { flex-direction: row; align-items: flex-start; justify-content: center; }
-  .studio-stage.narrow .stage-wrap { flex: 0 1 auto; min-width: 0; }
-  .studio-stage.narrow .stage-quick { flex-direction: column; flex: 0 0 auto; }
+  .stage-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .stage-row .stage-wrap { order: 0; flex: 1 1 100%; }
+  .stage-quick { display: flex; flex-wrap: wrap; gap: .3rem; order: 1; flex: 1 1 100%; }
+  .stage-quick .qb { flex: 1 1 auto; }
+  .studio-stage .vbar { display: none; }
+  .studio-stage .timeline .btn#play { display: none; }
+  /* Hochformat: Knopfspalten links und rechts der Vorschau */
+  .studio-stage.narrow .stage-row { flex-wrap: nowrap; align-items: stretch; justify-content: center; }
+  .studio-stage.narrow .stage-wrap { order: 1; flex: 0 1 auto; min-width: 0; }
+  .studio-stage.narrow .stage-quick { order: 0; flex: 1 1 0; max-width: 96px; flex-direction: column; flex-wrap: nowrap; }
+  .studio-stage.narrow .stage-quick.qr { order: 2; }
+  .studio-stage.narrow .stage-quick .qb { flex: 1 1 0; max-height: 46px; width: 100%; }
   .stage-size {
     display: flex; align-items: center; justify-content: center;
     position: absolute; right: .35rem; bottom: .35rem; z-index: 2;
@@ -426,8 +432,9 @@ table.simple td.num, table.simple th.num { text-align: right; font-variant-numer
 }
 .timeline { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
 /* Mini-Knöpfe (Schnellleiste + Video-Steuerung) */
-.qb { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: .95rem; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.qb { min-height: 32px; padding: .3rem .35rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: 600 .74rem/1.1 var(--font); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .qb.main { background: var(--accent); color: #fff; border-color: transparent; }
+.qb.on { border-color: var(--accent); color: var(--accent); }
 .vtl { margin-top: .4rem; }
 .scrub { display: flex; align-items: center; gap: .5rem; }
 .scrub-in { flex: 1; min-width: 0; }

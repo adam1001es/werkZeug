@@ -354,9 +354,9 @@
     opts = opts || {};
     root.innerHTML = `
       <div class="row" style="gap:.4rem">
-        <button class="btn small" data-add="text" data-quick="T" data-qtitle="Text hinzufügen" type="button">＋ Text</button>
-        <button class="btn soft small" data-add="image" data-quick="🖼" data-qtitle="Bild hinzufügen" type="button">＋ Bild</button>
-        <button class="btn soft small" data-add="sticker" data-quick="😀" data-qtitle="Sticker hinzufügen" type="button">＋ Sticker</button>
+        <button class="btn small" data-add="text" data-quick="Text" data-qside="l" type="button">＋ Text</button>
+        <button class="btn soft small" data-add="image" data-quick="Bild" data-qside="l" type="button">＋ Bild</button>
+        <button class="btn soft small" data-add="sticker" data-quick="Sticker" data-qside="l" type="button">＋ Sticker</button>
         <input type="file" accept="image/*" data-file hidden>
       </div>
       <div data-picker hidden class="card" style="padding:.7rem;margin-top:.6rem;box-shadow:none">

@@ -203,33 +203,46 @@
       // Vorschau + Schnellknöpfe nebeneinander
       const row = document.createElement('div'); row.className = 'stage-row';
       wrap.replaceWith(row); row.appendChild(wrap);
-      const quick = document.createElement('div'); quick.className = 'stage-quick';
-      row.appendChild(quick);
+      const ql = document.createElement('div'); ql.className = 'stage-quick ql';
+      const qr = document.createElement('div'); qr.className = 'stage-quick qr';
+      row.prepend(ql); row.appendChild(qr);
+      const origs = () => [...view.querySelectorAll('[data-quick]')].filter(o => !o.closest('.stage-quick'));
+      const labelOf = o => o.hasAttribute('data-qlive') ? o.textContent.replace(/[▶⏸]/g, m => m === '▶' ? 'Play' : 'Pause').trim() : o.dataset.quick;
       let labels = '';
       const build = () => {
-        const list = [...view.querySelectorAll('[data-quick]')].filter(o => !o.closest('.stage-quick')).map(o => o.dataset.quick);
-        if (list.join('|') === labels) return;
-        labels = list.join('|'); quick.innerHTML = ''; quick.hidden = !list.length;
-        list.forEach(label => {
-          const q = document.createElement('button');
-          q.type = 'button'; q.className = 'qb' + (label === '⬇' ? ' main' : '');
-          q.textContent = label;
-          const src = view.querySelector(`[data-quick="${label}"]`);
-          if (src && src.dataset.qtitle) { q.title = src.dataset.qtitle; q.setAttribute('aria-label', src.dataset.qtitle); }
-          q.addEventListener('click', () => {
-            const orig = [...view.querySelectorAll('[data-quick]')].find(o => o.dataset.quick === label && !o.closest('.stage-quick'));
-            if (!orig) return;
-            if (orig.disabled) { toast('Erst eine Datei laden'); return; }
-            orig.click();
-            const card = orig.closest('.card');
-            if (card && window.matchMedia('(max-width: 900px)').matches) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        const list = origs();
+        const key = list.map(o => o.dataset.quick + (o.dataset.qside || '')).join('|');
+        if (key !== labels) {
+          labels = key; ql.innerHTML = ''; qr.innerHTML = '';
+          list.forEach(o => {
+            const k = o.dataset.quick;
+            const q = document.createElement('button');
+            q.type = 'button'; q.className = 'qb' + (o.hasAttribute('data-qmain') ? ' main' : '');
+            q.dataset.k = k;
+            q.addEventListener('click', () => {
+              const orig = origs().find(x => x.dataset.quick === k);
+              if (!orig) return;
+              if (orig.disabled) { toast('Erst eine Datei laden'); return; }
+              orig.click();
+              const card = orig.closest('.studio-side .card');
+              if (card && orig.tagName === 'BUTTON' && window.matchMedia('(max-width: 900px)').matches) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+              setTimeout(build, 30);
+            });
+            (o.dataset.qside === 'l' ? ql : qr).appendChild(q);
           });
-          quick.appendChild(q);
+          [ql, qr].forEach(c => c.querySelectorAll('.qb.main').forEach(m => c.appendChild(m)));
+          ql.hidden = !ql.children.length; qr.hidden = !qr.children.length;
+        }
+        // Beschriftung + Zustand aktuell halten
+        [...ql.children, ...qr.children].forEach(q => {
+          const o = list.find(x => x.dataset.quick === q.dataset.k); if (!o) return;
+          const t = labelOf(o); if (q.textContent !== t) q.textContent = t;
+          q.classList.toggle('on', o.type === 'checkbox' && o.checked);
         });
       };
       build();
       let pend = 0;
-      new MutationObserver(() => { if (!pend) pend = setTimeout(() => { pend = 0; build(); }, 150); }).observe(view, { childList: true, subtree: true });
+      new MutationObserver(() => { if (!pend) pend = setTimeout(() => { pend = 0; build(); }, 150); }).observe(view, { childList: true, subtree: true, characterData: true });
 
       // schmal = Hochformat: Platz daneben für Knöpfe nutzen
       const check = () => {

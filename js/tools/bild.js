@@ -27,7 +27,7 @@ W.register({
           <label class="field"><span>Dateiformat</span><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
           <label class="field" style="flex:1"><span>Qualität: <b id="qv">85</b> %</span><input type="range" id="q" min="30" max="100" value="85"></label>
         </div>
-        <div class="row"><button class="btn big" id="save" data-quick="⬇" data-qtitle="Speichern" type="button" disabled>⬇ Bild speichern</button><span class="muted" id="sz"></span></div>
+        <div class="row"><button class="btn big" id="save" data-quick="Speichern" data-qmain type="button" disabled>⬇ Bild speichern</button><span class="muted" id="sz"></span></div>
         <label class="field"><span>Format</span><select id="preset">${PRESETS.map((p, i) => `<option value="${i}">${p[0]}${p[1] > 0 ? ` (${p[1]}×${p[2]})` : ''}</option>`).join('')}</select></label>
         <div class="grid two" id="custom" hidden>
           <label class="field"><span>Breite</span><input type="number" id="cw" value="1200" min="16" max="8000"></label>

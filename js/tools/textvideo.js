@@ -14,14 +14,14 @@ W.register({
       <div class="studio-stage card">
         <div class="stage-wrap"><canvas id="cv"></canvas></div>
         <div class="timeline">
-          <button class="btn icon-only" id="play" type="button">▶</button>
+          <button class="btn icon-only" id="play" type="button" data-quick="Play" data-qlive data-qside="l">▶</button>
           <input type="range" id="pos" min="0" max="1" step="0.001" value="0">
           <span class="time" id="tm">0:00</span>
         </div>
       </div>
       <div class="studio-side">
         <div class="card stack">
-        <div class="row"><button class="btn big" id="export" data-quick="⬇" data-qtitle="Video erstellen" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
+        <div class="row"><button class="btn big" id="export" data-quick="Export" data-qmain type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
         <div class="bar" id="ebar" hidden><i></i></div>
         <div id="result"></div>
         </div>

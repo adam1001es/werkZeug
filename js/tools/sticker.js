@@ -15,9 +15,9 @@ W.register({
         <div id="drop"></div>
         <small class="muted" id="hint"></small>
         <div class="row">
-          <button class="btn" id="png" data-quick="⬇" data-qtitle="PNG speichern" type="button">⬇ PNG</button>
+          <button class="btn" id="png" data-quick="PNG" data-qmain type="button">⬇ PNG</button>
           <button class="btn ghost" id="webp" type="button">⬇ WebP (WhatsApp)</button>
-          <button class="btn soft" id="keep" data-quick="★" data-qtitle="Zu meinen Stickern" type="button">＋ Zu meinen Stickern</button>
+          <button class="btn soft" id="keep" data-quick="Merken" type="button">＋ Zu meinen Stickern</button>
         </div>
         </div>
         <div class="card stack" id="photoOpts"><h3>Hintergrund entfernen</h3>

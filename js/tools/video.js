@@ -17,16 +17,16 @@ W.register({
             <span class="time" id="tm">0:00</span>
           </div>
           <div class="vbar">
-            <button class="mb" id="toS" type="button" title="Zum Start">⏮</button>
-            <button class="mb" id="back" type="button" title="1 Sekunde zurück">-1s</button>
-            <button class="mb" id="fb" type="button" title="1 Bild zurück">◂</button>
-            <button class="mb play" id="play" type="button" title="Abspielen">▶</button>
-            <button class="mb" id="ff" type="button" title="1 Bild vor">▸</button>
-            <button class="mb" id="fwd" type="button" title="1 Sekunde vor">+1s</button>
+            <button class="mb play" id="play" type="button" data-quick="Play" data-qlive data-qside="l">Play</button>
+            <button class="mb" id="toS" type="button" data-quick="Anfang" data-qside="l">Anfang</button>
+            <button class="mb" id="back" type="button" data-quick="-1 s" data-qside="l">-1 s</button>
+            <button class="mb" id="fwd" type="button" data-quick="+1 s" data-qside="l">+1 s</button>
+            <button class="mb" id="fb" type="button" data-quick="-1 Bild" data-qside="l">-1 Bild</button>
+            <button class="mb" id="ff" type="button" data-quick="+1 Bild" data-qside="l">+1 Bild</button>
             <i class="vsep"></i>
-            <button class="mb" id="cutS" type="button" title="Start hier schneiden">[✂</button>
-            <button class="mb" id="cutE" type="button" title="Ende hier schneiden">✂]</button>
-            <button class="mb" id="spd" type="button" title="Tempo">1×</button>
+            <button class="mb" id="cutS" type="button" data-quick="Start hier">Start hier</button>
+            <button class="mb" id="cutE" type="button" data-quick="Ende hier">Ende hier</button>
+            <button class="mb" id="spd" type="button" data-quick="Tempo" data-qlive>Tempo 1×</button>
           </div>
         </div>
       </div>
@@ -38,7 +38,7 @@ W.register({
           <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe"> Zonen</label>
         </div>
         <div id="exportBox" class="stack">
-          <div class="row"><button class="btn big" id="export" data-quick="⬇" data-qtitle="Video erstellen" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
+          <div class="row"><button class="btn big" id="export" data-quick="Export" data-qmain type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
           <div class="bar" id="ebar" hidden><i></i></div>
           <div id="result"></div>
         </div>
@@ -93,6 +93,7 @@ W.register({
       const dz = $('#bg').querySelector('[data-drop]'); if (dz) dz.remove();
       video.addEventListener('ended', () => { if (exporting) finishExport(); });
       W.layerPanel(st, $('#layers'), { timing: true, duration: dur });
+      $('#layers').querySelectorAll('[data-qside]').forEach(b => b.removeAttribute('data-qside'));
       W.loadFonts().then(applyFormat);
       loop();
     }
@@ -136,8 +137,8 @@ W.register({
       if (on) {
         if (video.currentTime < ts || video.currentTime >= te) video.currentTime = ts;
         video.play(); syncMusic(true);
-        $('#play').textContent = '⏸';
-      } else { video.pause(); if (music) music.pause(); $('#play').textContent = '▶'; }
+        $('#play').textContent = 'Pause';
+      } else { video.pause(); if (music) music.pause(); $('#play').textContent = 'Play'; }
     }
     function syncMusic(play) {
       if (!music) return;
@@ -175,7 +176,7 @@ W.register({
       const b = e.target.closest('button'); if (!b) return;
       video.playbackRate = +b.dataset.v;
       $('#speed').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
-      $('#spd').textContent = b.textContent;
+      $('#spd').textContent = 'Tempo ' + b.textContent;
     });
     $('#vvol').addEventListener('input', e => { vGain.gain.value = +e.target.value; });
 
