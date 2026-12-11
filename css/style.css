@@ -391,7 +391,7 @@ table.simple td.num, table.simple th.num { text-align: right; font-variant-numer
   border-radius: 10px; padding: .6rem; min-height: 200px;
 }
 .stage-wrap canvas, .stage-wrap video, .stage-wrap img { max-width: 100%; max-height: 64vh; height: auto; width: auto; display: block; box-shadow: 0 4px 20px rgba(0,0,0,.25); }
-.stage-size { display: none; }
+.stage-size, .stage-quick { display: none; }
 @media (max-width: 900px) {
   .studio { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   /* Handy: Vorschau bleibt oben stehen, Einstellungen scrollen darunter */
@@ -401,11 +401,31 @@ table.simple td.num, table.simple th.num { text-align: right; font-variant-numer
     border-radius: 0; border-left: 0; border-right: 0; border-top: 0;
     background: var(--bg); box-shadow: 0 8px 18px rgba(0,0,0,.28);
   }
-  .studio-stage .stage-wrap { min-height: 0; padding: .35rem; position: relative; }
-  .studio-stage .stage-wrap > :not(.stage-size) { max-height: var(--stage-h, 34vh); }
+  .studio-side .card { scroll-margin-top: calc(var(--tbh, 60px) + var(--sth, 300px) + .5rem); }
+  .studio-stage .stage-wrap { min-height: 0; padding: 0; position: relative; background: none; border-radius: 0; }
+  .studio-stage .stage-wrap > :not(.stage-size) { max-height: var(--stage-h, 34vh); border-radius: 6px; }
   .studio-stage[data-size="s"] { --stage-h: 22vh; }
   .studio-stage[data-size="l"] { --stage-h: 52vh; }
-  .studio-stage .timeline { margin-top: .4rem; }
+  .studio-stage .timeline { margin-top: .4rem; flex-wrap: nowrap !important; flex-direction: row !important; }
+  .studio-stage .timeline > * { width: auto !important; flex: 0 0 auto; }
+  .studio-stage .timeline input[type=range] { flex: 1 1 auto; min-width: 0; }
+  .studio-stage #pages { margin-top: .4rem !important; flex-wrap: nowrap; overflow-x: auto; }
+  .stage-row { display: flex; flex-direction: column; gap: .5rem; }
+  .stage-quick { display: flex; gap: .4rem; overflow-x: auto; }
+  .stage-quick .btn { flex: 0 0 auto; white-space: nowrap; }
+  /* Hochformat: Knöpfe rechts neben der Vorschau */
+  .studio-stage.narrow .stage-row { flex-direction: row; align-items: stretch; }
+  .studio-stage.narrow .stage-wrap { flex: 0 0 auto; max-width: 62%; }
+  .studio-stage.narrow .stage-quick { flex: 1; min-width: 0; flex-direction: column; justify-content: flex-start; overflow-y: auto; max-height: var(--stage-h, 34vh); }
+  .studio-stage.narrow .stage-quick .btn { width: 100%; justify-content: center; padding: .6rem .4rem; }
+  .stage-size {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; right: .35rem; bottom: .35rem; z-index: 2;
+    width: 32px; height: 32px; border-radius: 50%; border: 0;
+    background: rgba(0,0,0,.6); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer;
+  }
+}
+.timeline { margin-top: .4rem; }
   .studio-stage #pages { margin-top: .4rem !important; flex-wrap: nowrap; overflow-x: auto; }
   .stage-size {
     display: flex; align-items: center; justify-content: center;

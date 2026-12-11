@@ -25,7 +25,7 @@ W.register({
           <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe"> Zonen</label>
         </div>
         <div id="exportBox" class="stack">
-          <div class="row"><button class="btn big" id="export" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
+          <div class="row"><button class="btn big" id="export" data-quick="⬇ Video" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
           <div class="bar" id="ebar" hidden><i></i></div>
           <div id="result"></div>
         </div>

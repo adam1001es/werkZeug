@@ -187,7 +187,7 @@
     }));
   }
 
-  // Handy: Vorschau-Größe umschalten (klein / mittel / groß)
+  // Handy: Vorschau oben fixiert, Größe umschaltbar, Schnellknöpfe neben schmaler (Hochformat-)Vorschau
   function stageControls(view) {
     view.querySelectorAll('.studio-stage .stage-wrap').forEach(wrap => {
       const stage = wrap.closest('.studio-stage');
@@ -199,6 +199,46 @@
       b.addEventListener('click', e => { e.stopPropagation(); i = (i + 1) % 3; save('stageSize', sizes[i]); apply(); });
       b.addEventListener('pointerdown', e => e.stopPropagation());
       apply(); wrap.appendChild(b);
+
+      // Vorschau + Schnellknöpfe nebeneinander
+      const row = document.createElement('div'); row.className = 'stage-row';
+      wrap.replaceWith(row); row.appendChild(wrap);
+      const quick = document.createElement('div'); quick.className = 'stage-quick';
+      row.appendChild(quick);
+      let labels = '';
+      const build = () => {
+        const list = [...view.querySelectorAll('[data-quick]')].filter(o => !o.closest('.stage-quick')).map(o => o.dataset.quick);
+        if (list.join('|') === labels) return;
+        labels = list.join('|'); quick.innerHTML = ''; quick.hidden = !list.length;
+        list.forEach(label => {
+          const q = document.createElement('button');
+          q.type = 'button'; q.className = 'btn small' + (/^[⬇🌀]/u.test(label) ? '' : ' soft');
+          q.textContent = label;
+          q.addEventListener('click', () => {
+            const orig = [...view.querySelectorAll('[data-quick]')].find(o => o.dataset.quick === label && !o.closest('.stage-quick'));
+            if (!orig) return;
+            if (orig.disabled) { toast('Erst eine Datei laden'); return; }
+            orig.click();
+            const card = orig.closest('.card');
+            if (card && window.matchMedia('(max-width: 900px)').matches) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+          });
+          quick.appendChild(q);
+        });
+      };
+      build();
+      let pend = 0;
+      new MutationObserver(() => { if (!pend) pend = setTimeout(() => { pend = 0; build(); }, 150); }).observe(view, { childList: true, subtree: true });
+
+      // schmal = Hochformat: Platz daneben für Knöpfe nutzen
+      const check = () => {
+        const c = wrap.querySelector('canvas, video, img');
+        const narrow = !!c && c.width && c.height && (c.width / c.height) < 1.05;
+        stage.classList.toggle('narrow', narrow);
+        document.documentElement.style.setProperty('--sth', stage.offsetHeight + 'px');
+      };
+      if (window.ResizeObserver) { const ro = new ResizeObserver(check); ro.observe(wrap); ro.observe(stage); }
+      new MutationObserver(check).observe(wrap, { childList: true, subtree: true, attributes: true, attributeFilter: ['width', 'height'] });
+      check();
     });
   }
 

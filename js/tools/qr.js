@@ -37,7 +37,7 @@ W.register({
       <div class="card stack">
         <div id="info" class="muted" style="font-size:.85rem"></div>
         <div class="row">
-          <button class="btn" id="png" type="button">⬇ PNG herunterladen</button>
+          <button class="btn" id="png" data-quick="⬇ PNG" type="button">⬇ PNG herunterladen</button>
           <button class="btn ghost" id="svg" type="button">⬇ SVG (für Druck)</button>
           <button class="btn ghost" id="cp" type="button">📋 Bild kopieren</button>
         </div>

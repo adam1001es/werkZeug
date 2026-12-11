@@ -25,7 +25,7 @@ W.register({
       <div class="studio-side">
         <div class="card stack">
         <small class="muted">Feld antippen = Foto wählen · ziehen = Ausschnitt verschieben</small>
-        <div class="row"><select id="type" style="width:auto"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select><button class="btn" id="save" type="button">⬇ Speichern</button></div>
+        <div class="row"><select id="type" style="width:auto"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select><button class="btn" id="save" data-quick="⬇ Speichern" type="button">⬇ Speichern</button></div>
         </div>
         <div class="card stack"><h3>Layout</h3>
           <div id="lay" style="display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem"></div>

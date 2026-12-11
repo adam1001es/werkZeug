@@ -18,7 +18,7 @@ W.register({
           </div>
           <div class="row">
             <select id="type" style="width:auto"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select>
-            <button class="btn" id="save" type="button">⬇ Speichern</button>
+            <button class="btn" id="save" data-quick="⬇ Speichern" type="button">⬇ Speichern</button>
             <button class="btn ghost" id="saveAll" type="button" hidden>⬇ Alle Seiten</button>
             <button class="btn ghost" id="share" type="button" hidden>Teilen</button>
           </div>
