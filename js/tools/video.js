@@ -11,10 +11,23 @@ W.register({
     <div class="studio" id="studio" hidden>
       <div class="studio-stage card">
         <div class="stage-wrap"><canvas id="cv"></canvas></div>
-        <div class="timeline">
-          <button class="btn icon-only" id="play" type="button">▶</button>
-          <input type="range" id="pos" min="0" max="1" step="0.01" value="0">
-          <span class="time" id="tm">0:00 / 0:00</span>
+        <div class="vtl">
+          <div class="scrub">
+            <div class="scrub-in"><input type="range" id="pos" min="0" max="1" step="0.001" value="0"><div class="trimtrack"><i id="trim"></i></div></div>
+            <span class="time" id="tm">0:00</span>
+          </div>
+          <div class="vbar">
+            <button class="mb" id="toS" type="button" title="Zum Start">⏮</button>
+            <button class="mb" id="back" type="button" title="1 Sekunde zurück">-1s</button>
+            <button class="mb" id="fb" type="button" title="1 Bild zurück">◂</button>
+            <button class="mb play" id="play" type="button" title="Abspielen">▶</button>
+            <button class="mb" id="ff" type="button" title="1 Bild vor">▸</button>
+            <button class="mb" id="fwd" type="button" title="1 Sekunde vor">+1s</button>
+            <i class="vsep"></i>
+            <button class="mb" id="cutS" type="button" title="Start hier schneiden">[✂</button>
+            <button class="mb" id="cutE" type="button" title="Ende hier schneiden">✂]</button>
+            <button class="mb" id="spd" type="button" title="Tempo">1×</button>
+          </div>
         </div>
       </div>
       <div class="studio-side">
@@ -25,7 +38,7 @@ W.register({
           <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe"> Zonen</label>
         </div>
         <div id="exportBox" class="stack">
-          <div class="row"><button class="btn big" id="export" data-quick="⬇ Video" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
+          <div class="row"><button class="btn big" id="export" data-quick="⬇" data-qtitle="Video erstellen" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
           <div class="bar" id="ebar" hidden><i></i></div>
           <div id="result"></div>
         </div>
@@ -74,7 +87,7 @@ W.register({
       $('#start').hidden = true; $('#studio').hidden = false;
       st = new W.Stage($('#cv'), 1080, 1920);
       st.bg = { type: 'media', media: video, fit: video.videoWidth > video.videoHeight ? 'blur' : 'cover', zoom: 1, ox: .5, oy: .5, darken: 0, color: '#000000', color2: '#000000', angle: 0 };
-      ts = 0; te = video.duration; $('#te').value = te.toFixed(1);
+      ts = 0; te = video.duration; $('#te').value = te.toFixed(1); showTrim();
       W.bgPanel(st, $('#bg'), { noMedia: true });
       $('#bg').querySelector('[data-type]').hidden = true;
       const dz = $('#bg').querySelector('[data-drop]'); if (dz) dz.remove();
@@ -107,8 +120,8 @@ W.register({
         const left = te - video.currentTime;
         if (left < 1) { st.ctx.fillStyle = `rgba(0,0,0,${1 - Math.max(0, left)})`; st.ctx.fillRect(0, 0, st.W, st.H); }
       }
-      $('#tm').textContent = `${W.fmtTime(t)} / ${W.fmtTime(dur())}`;
-      if (!$('#pos').matches(':active')) $('#pos').value = t / dur();
+      $('#tm').textContent = `${W.fmtTime(video.currentTime)} / ${W.fmtTime(video.duration)}`;
+      if (!$('#pos').matches(':active')) $('#pos').value = video.currentTime / video.duration;
       if (exporting) { $('#ebar').firstChild.style.width = Math.min(100, t / dur() * 100) + '%'; applyFade(); }
       raf = requestAnimationFrame(loop);
     }
@@ -132,11 +145,28 @@ W.register({
       if (play) music.play().catch(() => {});
     }
     $('#play').addEventListener('click', () => setPlay(video.paused));
-    $('#pos').addEventListener('input', e => { video.currentTime = ts + +e.target.value * dur(); syncMusic(!video.paused); });
+    $('#pos').addEventListener('input', e => { video.currentTime = +e.target.value * video.duration; syncMusic(!video.paused); });
+    const seek = d => { video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + d)); syncMusic(!video.paused); };
+    $('#toS').addEventListener('click', () => { video.currentTime = ts; syncMusic(!video.paused); });
+    $('#back').addEventListener('click', () => seek(-1));
+    $('#fwd').addEventListener('click', () => seek(1));
+    $('#fb').addEventListener('click', () => { setPlay(false); seek(-1 / 30); });
+    $('#ff').addEventListener('click', () => { setPlay(false); seek(1 / 30); });
+    $('#cutS').addEventListener('click', () => { $('#ts').value = video.currentTime.toFixed(1); readTrim(); W.toast('Start: ' + video.currentTime.toFixed(1) + ' s'); });
+    $('#cutE').addEventListener('click', () => { $('#te').value = video.currentTime.toFixed(1); readTrim(); W.toast('Ende: ' + video.currentTime.toFixed(1) + ' s'); });
+    $('#spd').addEventListener('click', () => {
+      const v = [0.5, 1, 1.5, 2], n = v[(v.indexOf(video.playbackRate) + 1) % v.length];
+      const b = $('#speed').querySelector(`[data-v="${n}"]`); if (b) b.click();
+    });
+    function showTrim() {
+      if (!video || !video.duration) return;
+      const tr = $('#trim'); tr.style.left = ts / video.duration * 100 + '%'; tr.style.width = (te - ts) / video.duration * 100 + '%';
+    }
     const readTrim = () => {
       ts = Math.max(0, Math.min(video.duration - .1, +$('#ts').value || 0));
       te = Math.max(ts + .1, Math.min(video.duration, +$('#te').value || video.duration));
       if (video.currentTime < ts || video.currentTime > te) video.currentTime = ts;
+      showTrim();
     };
     $('#ts').addEventListener('change', readTrim); $('#te').addEventListener('change', readTrim);
     $('#setS').addEventListener('click', () => { $('#ts').value = video.currentTime.toFixed(1); readTrim(); });
@@ -145,6 +175,7 @@ W.register({
       const b = e.target.closest('button'); if (!b) return;
       video.playbackRate = +b.dataset.v;
       $('#speed').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+      $('#spd').textContent = b.textContent;
     });
     $('#vvol').addEventListener('input', e => { vGain.gain.value = +e.target.value; });
 
