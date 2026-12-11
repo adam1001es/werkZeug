@@ -7,20 +7,22 @@ W.register({
     el.innerHTML = `
     <div class="studio">
       <div class="studio-stage card">
-        <div class="row" style="margin-bottom:.6rem">
-          <select id="fmt" style="flex:1;min-width:0">${W.FORMATS.map((f, i) => `<option value="${i}">${f.name} · ${f.ratio}</option>`).join('')}</select>
-          <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe"> Sicherheitszonen</label>
-        </div>
         <div class="stage-wrap"><canvas id="cv"></canvas></div>
-        <div class="row" style="margin-top:.6rem" id="pages"></div>
-        <div class="row" style="margin-top:.6rem">
-          <select id="type" style="width:auto"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select>
-          <button class="btn" id="save" type="button">⬇ Speichern</button>
-          <button class="btn ghost" id="saveAll" type="button" hidden>⬇ Alle Seiten</button>
-          <button class="btn ghost" id="share" type="button" hidden>Teilen</button>
-        </div>
+        <div class="row" style="margin-top:.5rem" id="pages"></div>
       </div>
       <div class="studio-side">
+        <div class="card stack">
+          <div class="row">
+            <select id="fmt" style="flex:1;min-width:0">${W.FORMATS.map((f, i) => `<option value="${i}">${f.name} · ${f.ratio}</option>`).join('')}</select>
+            <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe"> Zonen</label>
+          </div>
+          <div class="row">
+            <select id="type" style="width:auto"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select>
+            <button class="btn" id="save" type="button">⬇ Speichern</button>
+            <button class="btn ghost" id="saveAll" type="button" hidden>⬇ Alle Seiten</button>
+            <button class="btn ghost" id="share" type="button" hidden>Teilen</button>
+          </div>
+        </div>
         <div class="card"><h3>Vorlage</h3><div class="row" id="tpl" style="gap:.35rem"></div></div>
         <div class="card"><h3>Hintergrund</h3><div id="bg"></div></div>
         <div class="card"><h3>Ebenen</h3><div id="layers"></div></div>

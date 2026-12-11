@@ -18,11 +18,13 @@ W.register({
           <input type="range" id="pos" min="0" max="1" step="0.001" value="0">
           <span class="time" id="tm">0:00</span>
         </div>
-        <div class="row" style="margin-top:.8rem"><button class="btn big" id="export" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
-        <div class="bar" id="ebar" hidden style="margin-top:.5rem"><i></i></div>
-        <div id="result" style="margin-top:.6rem"></div>
       </div>
       <div class="studio-side">
+        <div class="card stack">
+        <div class="row"><button class="btn big" id="export" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
+        <div class="bar" id="ebar" hidden><i></i></div>
+        <div id="result"></div>
+        </div>
         <div class="card stack"><h3>Text</h3>
           <textarea id="txt" rows="8">${W.esc(st.text)}</textarea>
           <div class="grid two">

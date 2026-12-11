@@ -10,24 +10,26 @@ W.register({
     </div>
     <div class="studio" id="studio" hidden>
       <div class="studio-stage card">
-        <div class="row" style="margin-bottom:.6rem">
-          <select id="fmt" style="flex:1;min-width:0">${W.FORMATS.filter(f => !/thumb|cover|banner/.test(f.id)).map(f => `<option value="${f.id}">${f.name} · ${f.ratio}</option>`).join('')}</select>
-          <select id="q" style="width:auto"><option value="0.6667">720p</option><option value="1">1080p</option></select>
-          <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe"> Zonen</label>
-        </div>
         <div class="stage-wrap"><canvas id="cv"></canvas></div>
         <div class="timeline">
           <button class="btn icon-only" id="play" type="button">▶</button>
           <input type="range" id="pos" min="0" max="1" step="0.01" value="0">
           <span class="time" id="tm">0:00 / 0:00</span>
         </div>
-        <div id="exportBox" class="stack" style="margin-top:.8rem">
+      </div>
+      <div class="studio-side">
+        <div class="card stack">
+        <div class="row">
+          <select id="fmt" style="flex:1;min-width:0">${W.FORMATS.filter(f => !/thumb|cover|banner/.test(f.id)).map(f => `<option value="${f.id}">${f.name} · ${f.ratio}</option>`).join('')}</select>
+          <select id="q" style="width:auto"><option value="0.6667">720p</option><option value="1">1080p</option></select>
+          <label class="row" style="font-size:.85rem"><input type="checkbox" id="safe"> Zonen</label>
+        </div>
+        <div id="exportBox" class="stack">
           <div class="row"><button class="btn big" id="export" type="button">⬇ Video erstellen</button><button class="btn ghost" id="cancel" type="button" hidden>Abbrechen</button><span class="muted" id="estat"></span></div>
           <div class="bar" id="ebar" hidden><i></i></div>
           <div id="result"></div>
         </div>
-      </div>
-      <div class="studio-side">
+        </div>
         <div class="card stack"><h3>Schnitt & Tempo</h3>
           <div class="grid two">
             <label class="field"><span>Start (Sek.)</span><input type="number" id="ts" min="0" step="0.1" value="0"></label>

@@ -19,12 +19,14 @@ W.register({
     };
     el.innerHTML = `
     <div class="studio">
-      <div class="studio-stage card stack">
+      <div class="studio-stage card">
         <div class="stage-wrap"><canvas id="cv"></canvas></div>
-        <small class="muted">Feld antippen = Foto wählen · ziehen = Ausschnitt verschieben</small>
-        <div class="row"><select id="type" style="width:auto"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select><button class="btn" id="save" type="button">⬇ Speichern</button></div>
       </div>
       <div class="studio-side">
+        <div class="card stack">
+        <small class="muted">Feld antippen = Foto wählen · ziehen = Ausschnitt verschieben</small>
+        <div class="row"><select id="type" style="width:auto"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select><button class="btn" id="save" type="button">⬇ Speichern</button></div>
+        </div>
         <div class="card stack"><h3>Layout</h3>
           <div id="lay" style="display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem"></div>
           <label class="field"><span>Format</span><select id="fmt">${W.FORMATS.map((f, i) => `<option value="${i}">${f.name} · ${f.ratio}</option>`).join('')}</select></label>

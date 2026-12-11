@@ -9,7 +9,11 @@ W.register({
     let logo = null;
 
     el.innerHTML = `
-    <div class="grid side">
+    <div class="studio">
+      <div class="studio-stage card">
+        <div class="stage-wrap"><canvas id="cv" width="300" height="300"></canvas></div>
+      </div>
+      <div class="studio-side">
       <div class="card stack">
         <div class="seg" id="types">
           <button data-t="url">Link</button><button data-t="text">Text</button><button data-t="wifi">WLAN</button>
@@ -31,13 +35,13 @@ W.register({
         </div>
       </div>
       <div class="card stack">
-        <div class="preview-box"><canvas id="cv" width="300" height="300"></canvas></div>
         <div id="info" class="muted" style="font-size:.85rem"></div>
         <div class="row">
           <button class="btn" id="png" type="button">⬇ PNG herunterladen</button>
           <button class="btn ghost" id="svg" type="button">⬇ SVG (für Druck)</button>
           <button class="btn ghost" id="cp" type="button">📋 Bild kopieren</button>
         </div>
+      </div>
       </div>
     </div>`;
 

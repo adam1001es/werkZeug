@@ -16,9 +16,18 @@ W.register({
       'Vintage': { sepia: 45, contrast: 90, bright: 105 }, 'Drama': { contrast: 140, bright: 90, saturate: 80 }, 'Hell & luftig': { bright: 115, contrast: 90, saturate: 95 }
     };
     el.innerHTML = `
-    <div class="grid side">
+    <div class="studio">
+      <div class="studio-stage card">
+        <div class="stage-wrap" id="pv"><span class="muted">Lade ein Bild, um zu starten.</span></div>
+      </div>
+      <div class="studio-side">
       <div class="card stack">
         <div id="drop"></div>
+        <div class="row">
+          <label class="field"><span>Dateiformat</span><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+          <label class="field" style="flex:1"><span>Qualität: <b id="qv">85</b> %</span><input type="range" id="q" min="30" max="100" value="85"></label>
+        </div>
+        <div class="row"><button class="btn big" id="save" type="button" disabled>⬇ Bild speichern</button><span class="muted" id="sz"></span></div>
         <label class="field"><span>Format</span><select id="preset">${PRESETS.map((p, i) => `<option value="${i}">${p[0]}${p[1] > 0 ? ` (${p[1]}×${p[2]})` : ''}</option>`).join('')}</select></label>
         <div class="grid two" id="custom" hidden>
           <label class="field"><span>Breite</span><input type="number" id="cw" value="1200" min="16" max="8000"></label>
@@ -52,13 +61,6 @@ W.register({
         </div>
         <label class="row"><input type="checkbox" id="tbg" checked> Schatten / Balken hinter Text</label>
       </div>
-      <div class="card stack">
-        <div class="preview-box" id="pv"><span class="muted">Lade ein Bild, um zu starten.</span></div>
-        <div class="row">
-          <label class="field"><span>Dateiformat</span><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
-          <label class="field" style="flex:1"><span>Qualität: <b id="qv">85</b> %</span><input type="range" id="q" min="30" max="100" value="85"></label>
-        </div>
-        <div class="row"><button class="btn big" id="save" type="button" disabled>⬇ Bild speichern</button><span class="muted" id="sz"></span></div>
       </div>
     </div>`;
     const $ = s => el.querySelector(s);
@@ -68,7 +70,7 @@ W.register({
     W.dropzone($('#drop'), 'image/*', files => {
       const f = files[0]; name = f.name.replace(/\.[^.]+$/, '');
       const i = new Image();
-      i.onload = () => { img = i; $('#pv').innerHTML = ''; $('#pv').appendChild(cv); $('#save').disabled = false; draw(); };
+      i.onload = () => { img = i; $('#pv > span') && $('#pv > span').remove(); $('#pv').prepend(cv); $('#save').disabled = false; draw(); };
       i.onerror = () => W.toast('Bild konnte nicht geöffnet werden.');
       i.src = URL.createObjectURL(f);
     }, '📷 Foto hierher ziehen oder <u>auswählen</u>');

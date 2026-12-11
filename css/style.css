@@ -110,7 +110,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
   .app.nav-open .sidebar { transform: none; }
   .app.nav-open .scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 20; }
   .btn.menu-btn { display: inline-flex; }
-  .topbar { padding: .7rem 1rem; }
+  .topbar { padding: .7rem 1rem; background: var(--bg); }
   .search { flex-basis: 170px; }
   .view { padding: 1rem; }
 }
@@ -391,10 +391,28 @@ table.simple td.num, table.simple th.num { text-align: right; font-variant-numer
   border-radius: 10px; padding: .6rem; min-height: 200px;
 }
 .stage-wrap canvas, .stage-wrap video, .stage-wrap img { max-width: 100%; max-height: 64vh; height: auto; width: auto; display: block; box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+.stage-size { display: none; }
 @media (max-width: 900px) {
-  .studio { grid-template-columns: minmax(0, 1fr); }
-  .studio-stage { position: static; }
-  .stage-wrap canvas, .stage-wrap video, .stage-wrap img { max-height: 55vh; }
+  .studio { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  /* Handy: Vorschau bleibt oben stehen, Einstellungen scrollen darunter */
+  .studio-stage {
+    position: sticky; top: var(--tbh, 60px); z-index: 4;
+    margin: -1rem -1rem 0; padding: .5rem .6rem;
+    border-radius: 0; border-left: 0; border-right: 0; border-top: 0;
+    background: var(--bg); box-shadow: 0 8px 18px rgba(0,0,0,.28);
+  }
+  .studio-stage .stage-wrap { min-height: 0; padding: .35rem; position: relative; }
+  .studio-stage .stage-wrap > :not(.stage-size) { max-height: var(--stage-h, 34vh); }
+  .studio-stage[data-size="s"] { --stage-h: 22vh; }
+  .studio-stage[data-size="l"] { --stage-h: 52vh; }
+  .studio-stage .timeline { margin-top: .4rem; }
+  .studio-stage #pages { margin-top: .4rem !important; flex-wrap: nowrap; overflow-x: auto; }
+  .stage-size {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; right: .35rem; bottom: .35rem; z-index: 2;
+    width: 34px; height: 34px; border-radius: 50%; border: 0;
+    background: rgba(0,0,0,.6); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer;
+  }
 }
 .timeline { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
 .timeline input[type=range] { flex: 1; }

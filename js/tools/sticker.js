@@ -6,18 +6,20 @@ W.register({
   render(el) {
     el.innerHTML = `
     <div class="studio">
-      <div class="studio-stage card stack">
+      <div class="studio-stage card">
+        <div class="stage-wrap" style="cursor:crosshair"><canvas id="out" width="512" height="512"></canvas></div>
+      </div>
+      <div class="studio-side">
+        <div class="card stack">
         <div class="seg" id="src"><button data-v="photo" class="active">Aus Foto</button><button data-v="emoji">Aus Emoji / Text</button></div>
         <div id="drop"></div>
-        <div class="stage-wrap" style="cursor:crosshair"><canvas id="out" width="512" height="512"></canvas></div>
         <small class="muted" id="hint"></small>
         <div class="row">
           <button class="btn" id="png" type="button">⬇ PNG</button>
           <button class="btn ghost" id="webp" type="button">⬇ WebP (WhatsApp)</button>
           <button class="btn soft" id="keep" type="button">＋ Zu meinen Stickern</button>
         </div>
-      </div>
-      <div class="studio-side">
+        </div>
         <div class="card stack" id="photoOpts"><h3>Hintergrund entfernen</h3>
           <div class="seg" id="rm"><button data-v="none" class="active">Aus</button><button data-v="auto">Automatisch</button><button data-v="tap">Antippen</button></div>
           <label class="field"><span>Toleranz: <b id="tolV">40</b></span><input type="range" id="tol" min="5" max="120" value="40"></label>

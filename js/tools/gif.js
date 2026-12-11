@@ -6,15 +6,17 @@ W.register({
   render(el) {
     el.innerHTML = `
     <div class="studio">
-      <div class="studio-stage card stack">
+      <div class="studio-stage card">
+        <div class="stage-wrap"><canvas id="cv" width="480" height="480"></canvas></div>
+      </div>
+      <div class="studio-side">
+        <div class="card stack">
         <div class="seg" id="src"><button data-v="video" class="active">Aus Video</button><button data-v="photos">Aus Fotos</button></div>
         <div id="drop"></div>
-        <div class="stage-wrap"><canvas id="cv" width="480" height="480"></canvas></div>
         <div class="row"><button class="btn big" id="make" type="button" disabled>🌀 GIF erstellen</button><span class="muted" id="stat"></span></div>
         <div class="bar" id="bar" hidden><i></i></div>
         <div id="result"></div>
-      </div>
-      <div class="studio-side">
+        </div>
         <div class="card stack" id="vopts"><h3>Video-Ausschnitt</h3>
           <video id="vid" controls playsinline muted style="width:100%;border-radius:10px" hidden></video>
           <div class="grid two">

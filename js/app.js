@@ -187,6 +187,21 @@
     }));
   }
 
+  // Handy: Vorschau-Größe umschalten (klein / mittel / groß)
+  function stageControls(view) {
+    view.querySelectorAll('.studio-stage .stage-wrap').forEach(wrap => {
+      const stage = wrap.closest('.studio-stage');
+      const sizes = ['s', 'm', 'l'];
+      let i = Math.max(0, sizes.indexOf(load('stageSize', 'm')));
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'stage-size'; b.title = 'Vorschau-Größe';
+      const apply = () => { stage.dataset.size = sizes[i]; b.textContent = i === 2 ? '⤡' : '⤢'; };
+      b.addEventListener('click', e => { e.stopPropagation(); i = (i + 1) % 3; save('stageSize', sizes[i]); apply(); });
+      b.addEventListener('pointerdown', e => e.stopPropagation());
+      apply(); wrap.appendChild(b);
+    });
+  }
+
   function route() {
     if (typeof cleanup === 'function') { try { cleanup(); } catch (e) { console.error(e); } }
     cleanup = null;
@@ -207,6 +222,7 @@
       document.title = tool.name + ' · werkZeug';
       try {
         cleanup = tool.render(view) || null;
+        stageControls(view);
       } catch (e) {
         console.error(e);
         view.innerHTML = `<div class="card note warn">Dieses Werkzeug konnte nicht geladen werden: ${esc(e.message)}</div>`;
@@ -217,6 +233,9 @@
 
   function start() {
     buildNav();
+    const tb = document.querySelector('.topbar');
+    const setTb = () => document.documentElement.style.setProperty('--tbh', tb.offsetHeight + 'px');
+    setTb(); if (window.ResizeObserver) new ResizeObserver(setTb).observe(tb);
     window.addEventListener('hashchange', route);
     const app = document.querySelector('.app');
     document.getElementById('menuBtn').addEventListener('click', () => app.classList.toggle('nav-open'));
