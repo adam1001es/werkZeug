@@ -412,12 +412,16 @@ table.simple td.num, table.simple th.num { text-align: right; font-variant-numer
   .studio-stage #pages { margin-top: .4rem !important; flex-wrap: nowrap; overflow-x: auto; }
   .stage-row { display: flex; flex-direction: column; gap: .5rem; }
   .stage-quick { display: flex; gap: .4rem; overflow-x: auto; }
-  .stage-quick .btn { flex: 0 0 auto; white-space: nowrap; }
+  .stage-quick > .btn { flex: 0 0 auto; white-space: nowrap; }
   /* Hochformat: Knöpfe rechts neben der Vorschau */
   .studio-stage.narrow .stage-row { flex-direction: row; align-items: stretch; }
   .studio-stage.narrow .stage-wrap { flex: 0 0 auto; max-width: 62%; }
-  .studio-stage.narrow .stage-quick { flex: 1; min-width: 0; flex-direction: column; justify-content: flex-start; overflow-y: auto; max-height: var(--stage-h, 34vh); }
-  .studio-stage.narrow .stage-quick .btn { width: 100%; justify-content: center; padding: .6rem .4rem; }
+  .studio-stage.narrow .stage-quick { flex: 1; min-width: 0; flex-direction: column; justify-content: flex-start; gap: .35rem; }
+  .studio-stage.narrow .stage-quick > .btn { width: 100%; justify-content: center; padding: .4rem; min-height: 0; }
+  .stage-quick .timeline { display: flex !important; align-items: center; flex-wrap: wrap !important; margin-top: auto !important; gap: .3rem .5rem; }
+  .stage-quick .timeline .btn { padding: .35rem .6rem; }
+  .stage-quick .timeline input[type=range] { order: 3; flex: 1 1 100% !important; width: 100% !important; }
+  .stage-quick .timeline .time { font-size: .85rem; }
   .stage-size {
     display: flex; align-items: center; justify-content: center;
     position: absolute; right: .35rem; bottom: .35rem; z-index: 2;

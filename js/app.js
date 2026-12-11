@@ -209,7 +209,7 @@
       const build = () => {
         const list = [...view.querySelectorAll('[data-quick]')].filter(o => !o.closest('.stage-quick')).map(o => o.dataset.quick);
         if (list.join('|') === labels) return;
-        labels = list.join('|'); quick.innerHTML = ''; quick.hidden = !list.length;
+        labels = list.join('|'); quick.querySelectorAll(':scope > .btn').forEach(x => x.remove()); quick.hidden = !list.length && !quick.querySelector('.timeline');
         list.forEach(label => {
           const q = document.createElement('button');
           q.type = 'button'; q.className = 'btn small' + (/^[⬇🌀]/u.test(label) ? '' : ' soft');
@@ -222,7 +222,7 @@
             const card = orig.closest('.card');
             if (card && window.matchMedia('(max-width: 900px)').matches) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
           });
-          quick.appendChild(q);
+          quick.insertBefore(q, quick.querySelector('.timeline'));
         });
       };
       build();
@@ -234,6 +234,13 @@
         const c = wrap.querySelector('canvas, video, img');
         const narrow = !!c && c.width && c.height && (c.width / c.height) < 1.05;
         stage.classList.toggle('narrow', narrow);
+        // Hochformat am Handy: Abspielleiste in die freie Spalte rechts (spart eine Zeile)
+        const tl = stage.querySelector('.timeline');
+        if (tl && quick.isConnected) {
+          const into = narrow && window.matchMedia('(max-width: 900px)').matches;
+          if (into && tl.parentNode !== quick) quick.appendChild(tl);
+          else if (!into && tl.parentNode === quick) stage.appendChild(tl);
+        }
         document.documentElement.style.setProperty('--sth', stage.offsetHeight + 'px');
       };
       if (window.ResizeObserver) { const ro = new ResizeObserver(check); ro.observe(wrap); ro.observe(stage); }
