@@ -1,0 +1,260 @@
+/* werkZeug – Kern: Router, Speicher, Hilfsfunktionen */
+(function () {
+  'use strict';
+
+  const CATEGORIES = [
+    { id: 'medien', name: 'Medien & Musik', ico: '🎬' },
+    { id: 'social', name: 'Social Media & Storytelling', ico: '📱' },
+    { id: 'text', name: 'Text & Schreiben', ico: '✍️' },
+    { id: 'orga', name: 'Organisation', ico: '🗂️' },
+    { id: 'schule', name: 'Unterricht', ico: '🎓' },
+    { id: 'alltag', name: 'Alltag', ico: '🧰' }
+  ];
+
+  const tools = [];
+  let cleanup = null;
+
+  // ---------- Speicher (localStorage, Präfix wz:) ----------
+  const PREFIX = 'wz:';
+  function load(key, fallback) {
+    try {
+      const raw = localStorage.getItem(PREFIX + key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try {
+      localStorage.setItem(PREFIX + key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      toast('Speichern fehlgeschlagen – Browser-Speicher ist voll.');
+      return false;
+    }
+  }
+  function allData() {
+    const out = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) out[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k));
+    }
+    return out;
+  }
+
+  // ---------- Hilfen ----------
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function toast(msg, ms) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    document.getElementById('toasts').appendChild(t);
+    setTimeout(() => t.remove(), ms || 2600);
+  }
+  function download(blobOrUrl, filename) {
+    const url = typeof blobOrUrl === 'string' ? blobOrUrl : URL.createObjectURL(blobOrUrl);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename || 'download';
+    document.body.appendChild(a); a.click(); a.remove();
+    if (typeof blobOrUrl !== 'string') setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('In die Zwischenablage kopiert ✔');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Kopiert ✔'); } catch (e2) { toast('Kopieren nicht möglich'); }
+      ta.remove();
+    }
+  }
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = Math.floor(sec % 60);
+    const mm = String(m).padStart(h ? 2 : 1, '0'), ss = String(s).padStart(2, '0');
+    return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
+  function fmtBytes(b) {
+    if (!b && b !== 0) return '–';
+    const u = ['B', 'KB', 'MB', 'GB'];
+    let i = 0;
+    while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
+    return (i ? b.toFixed(1) : b) + ' ' + u[i];
+  }
+  function fmtDate(ts) {
+    return new Date(ts).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+  function debounce(fn, ms) {
+    let t;
+    return function () { clearTimeout(t); const a = arguments; t = setTimeout(() => fn.apply(this, a), ms); };
+  }
+  let audioCtx = null;
+  function audio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function beep(times, freq) {
+    const ctx = audio();
+    const n = times || 3;
+    for (let i = 0; i < n; i++) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      const t0 = ctx.currentTime + i * 0.35;
+      o.frequency.value = freq || 880; o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+      o.connect(g).connect(ctx.destination);
+      o.start(t0); o.stop(t0 + 0.3);
+    }
+  }
+  /** Dateiauswahl + Drag & Drop. onFiles(FileList) */
+  function dropzone(el, accept, onFiles, label, multiple) {
+    el.classList.add('dropzone');
+    el.innerHTML = `<div>${label || 'Datei hierher ziehen oder <u>auswählen</u>'}</div><input type="file" ${accept ? `accept="${accept}"` : ''} ${multiple ? 'multiple' : ''}>`;
+    const inp = el.querySelector('input');
+    el.addEventListener('click', e => { if (e.target !== inp) inp.click(); });
+    inp.addEventListener('change', () => { if (inp.files.length) onFiles(inp.files); inp.value = ''; });
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('over'));
+    el.addEventListener('drop', e => {
+      e.preventDefault(); el.classList.remove('over');
+      if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files);
+    });
+  }
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      if (document.querySelector(`script[src="${src}"]`)) return res();
+      const s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = () => rej(new Error('Skript konnte nicht geladen werden: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  // ---------- Registrierung & Navigation ----------
+  function register(tool) { tools.push(tool); }
+
+  function buildNav() {
+    const nav = document.getElementById('nav');
+    let html = `<a class="nav-link" href="#/" data-id=""><span class="ico">🏠</span>Übersicht</a>`;
+    for (const c of CATEGORIES) {
+      const list = tools.filter(t => t.cat === c.id);
+      if (!list.length) continue;
+      html += `<div class="nav-group"><div class="nav-group-title">${esc(c.name)}</div>`;
+      for (const t of list) html += `<a class="nav-link" href="#/${t.id}" data-id="${t.id}"><span class="ico">${t.ico}</span>${esc(t.name)}</a>`;
+      html += `</div>`;
+    }
+    nav.innerHTML = html;
+  }
+
+  function toolCard(t, favs) {
+    const on = favs.includes(t.id);
+    return `<a class="tool-card" href="#/${t.id}">
+      <button class="fav ${on ? 'on' : ''}" data-fav="${t.id}" title="${on ? 'Von Favoriten entfernen' : 'Zu Favoriten'}" type="button">${on ? '★' : '☆'}</button>
+      <span class="ico">${t.ico}</span><b>${esc(t.name)}</b><small class="muted">${esc(t.desc)}</small></a>`;
+  }
+
+  function renderDashboard(view, query) {
+    const favs = load('favs', []);
+    const q = (query || '').trim().toLowerCase();
+    const match = t => !q || (t.name + ' ' + t.desc + ' ' + (t.keywords || '')).toLowerCase().includes(q);
+    const h = new Date().getHours();
+    const greet = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 17 ? 'Hallo' : h < 22 ? 'Guten Abend' : 'Gute Nacht';
+    let html = '';
+    if (!q) {
+      html += `<div class="hero"><h2>${greet}! 👋</h2><p>Dein Werkzeugkasten für Medien, Social Media, Texte, Unterricht und Alltag – ${tools.length} Werkzeuge, alles läuft direkt in deinem Browser. Deine Daten bleiben auf deinem Gerät.</p></div>`;
+      const favTools = favs.map(id => tools.find(t => t.id === id)).filter(Boolean);
+      if (favTools.length) {
+        html += `<div class="dash-section"><h2>⭐ Favoriten</h2><div class="tool-grid">${favTools.map(t => toolCard(t, favs)).join('')}</div></div>`;
+      }
+    }
+    let any = false;
+    for (const c of CATEGORIES) {
+      const list = tools.filter(t => t.cat === c.id && match(t));
+      if (!list.length) continue;
+      any = true;
+      html += `<div class="dash-section"><h2>${c.ico} ${esc(c.name)}</h2><div class="tool-grid">${list.map(t => toolCard(t, favs)).join('')}</div></div>`;
+    }
+    if (!any) html += `<div class="empty">Kein Werkzeug gefunden für „${esc(query)}“.</div>`;
+    view.innerHTML = html;
+    view.querySelectorAll('[data-fav]').forEach(b => b.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      const id = b.dataset.fav;
+      let f = load('favs', []);
+      f = f.includes(id) ? f.filter(x => x !== id) : f.concat(id);
+      save('favs', f);
+      renderDashboard(view, document.getElementById('globalSearch').value);
+    }));
+  }
+
+  function route() {
+    if (typeof cleanup === 'function') { try { cleanup(); } catch (e) { console.error(e); } }
+    cleanup = null;
+    const id = location.hash.replace(/^#\/?/, '').split('?')[0];
+    // frisches Element: alte Event-Listener des vorigen Werkzeugs verschwinden mit
+    const old = document.getElementById('view');
+    const view = old.cloneNode(false);
+    old.replaceWith(view);
+    const tool = tools.find(t => t.id === id);
+    document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.id === (tool ? tool.id : '')));
+    document.querySelector('.app').classList.remove('nav-open');
+    if (!tool) {
+      document.getElementById('pageTitle').textContent = 'Übersicht';
+      document.title = 'werkZeug – dein digitaler Werkzeugkasten';
+      renderDashboard(view, document.getElementById('globalSearch').value);
+    } else {
+      document.getElementById('pageTitle').textContent = tool.ico + ' ' + tool.name;
+      document.title = tool.name + ' · werkZeug';
+      try {
+        cleanup = tool.render(view) || null;
+      } catch (e) {
+        console.error(e);
+        view.innerHTML = `<div class="card note warn">Dieses Werkzeug konnte nicht geladen werden: ${esc(e.message)}</div>`;
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function start() {
+    buildNav();
+    window.addEventListener('hashchange', route);
+    const app = document.querySelector('.app');
+    document.getElementById('menuBtn').addEventListener('click', () => app.classList.toggle('nav-open'));
+    document.getElementById('scrim').addEventListener('click', () => app.classList.remove('nav-open'));
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      save('theme', t);
+    });
+    const search = document.getElementById('globalSearch');
+    search.addEventListener('input', () => {
+      if (location.hash && location.hash !== '#/' && location.hash !== '#') location.hash = '#/';
+      else renderDashboard(document.getElementById('view'), search.value);
+    });
+    search.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const q = search.value.trim().toLowerCase();
+        const hit = tools.find(t => (t.name + ' ' + t.desc + ' ' + (t.keywords || '')).toLowerCase().includes(q));
+        if (hit) { search.value = ''; location.hash = '#/' + hit.id; }
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+        e.preventDefault(); search.focus();
+      }
+    });
+    route();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  }
+
+  window.W = {
+    register, start, tools, CATEGORIES,
+    load, save, allData, PREFIX,
+    esc, uid, toast, download, copy, fmtTime, fmtBytes, fmtDate, debounce,
+    audio, beep, dropzone, loadScript
+  };
+})();
