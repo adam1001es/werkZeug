@@ -12,7 +12,6 @@ W.register({
       <div class="row"><input type="text" id="out" readonly style="flex:1;font-family:var(--mono);font-size:1.25rem;font-weight:600"><button class="btn" id="cp" type="button">📋</button><button class="btn ghost" id="re" type="button">↻</button></div>
       <div class="bar" id="strength"><i></i></div><small class="muted" id="sl"></small>
       <div id="opts" class="stack"></div>
-      <div class="note" style="font-size:.85rem">Die Passwörter werden mit dem Zufallsgenerator deines Browsers erzeugt und nirgends gespeichert oder gesendet. Nutze für jeden Dienst ein eigenes Passwort und am besten einen Passwort-Manager.</div>
     </div>`;
     const $ = s => el.querySelector(s);
     const rnd = n => { const lim = Math.floor(0x100000000 / n) * n; let x; do { x = crypto.getRandomValues(new Uint32Array(1))[0]; } while (x >= lim); return x % n; };

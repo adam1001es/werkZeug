@@ -4,7 +4,7 @@ W.register({
   desc: 'Text läuft automatisch durch – perfekt für Videos, Reels & Präsentationen.',
   keywords: 'teleprompter prompter video ablesen skript sprechen',
   render(el) {
-    const st = W.load('tp', { text: 'Hallo und willkommen!\n\nHier steht dein Skript. Schreib es links in das Feld, stell Tempo und Schriftgröße ein und drück auf Start.\n\nTipp: Leertaste = Start/Pause, Pfeiltasten = Tempo.', speed: 40, size: 48, mirror: false });
+    const st = W.load('tp', { text: '', speed: 40, size: 48, mirror: false });
     el.innerHTML = `
     <div class="grid side">
       <div class="card stack">

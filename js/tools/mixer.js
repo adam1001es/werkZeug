@@ -50,20 +50,18 @@ W.register({
       </div>
       <div class="grid two" style="margin-top:1rem">
         <div class="card">
-          <h3>🥁 Sound-Pads</h3>
-          <p class="muted" style="font-size:.85rem">Tasten 1–8 auf der Tastatur funktionieren auch.</p>
+          <h3>Sound-Pads</h3>
           <div class="grid keep" style="grid-template-columns:repeat(4,1fr);gap:.5rem" id="pads"></div>
         </div>
         <div class="card stack">
-          <h3>⏺ Mix aufnehmen</h3>
+          <h3>Mix aufnehmen</h3>
           <div class="row">
             <button class="btn" id="rec" type="button">⏺ Aufnahme starten</button>
             <span class="time" id="recT"></span>
           </div>
           <ul class="list" id="takes"></ul>
         </div>
-      </div>
-      <p class="muted" style="font-size:.82rem;margin-top:1rem">Hinweis: Nutze nur Musik, an der du die Rechte hast (eigene Musik, lizenzfreie oder GEMA-freie Titel), wenn du Mixe veröffentlichst.</p>`;
+      </div>`;
 
     const $ = s => el.querySelector(s);
     const decks = {};

@@ -9,31 +9,31 @@ W.register({
     const n = id => parseFloat(String(el.querySelector('#' + id).value).replace(',', '.'));
     el.innerHTML = `
     <div class="grid three">
-      <div class="card stack"><h3>％ Prozentrechnung</h3>
+      <div class="card stack"><h3>Prozentrechnung</h3>
         <div class="row"><input type="text" inputmode="decimal" id="p1" value="15" style="width:80px"> % von <input type="text" inputmode="decimal" id="p2" value="80" style="width:100px"></div>
         <div class="kpi" id="pr1"></div>
         <hr><div class="row"><input type="text" inputmode="decimal" id="p3" value="12" style="width:90px"> ist wie viel % von <input type="text" inputmode="decimal" id="p4" value="48" style="width:90px"></div>
         <div class="kpi" id="pr2"></div>
         <hr><div class="row">von <input type="text" inputmode="decimal" id="p5" value="50" style="width:90px"> auf <input type="text" inputmode="decimal" id="p6" value="65" style="width:90px"></div>
         <div class="kpi" id="pr3"></div></div>
-      <div class="card stack"><h3>🧾 Mehrwertsteuer</h3>
+      <div class="card stack"><h3>Mehrwertsteuer</h3>
         <label class="field"><span>Betrag in €</span><input type="text" inputmode="decimal" id="m1" value="100"></label>
         <div class="row"><div class="seg" id="mw"><button data-v="19" class="active">19 %</button><button data-v="7">7 %</button></div>
         <div class="seg" id="mt"><button data-v="netto" class="active">ist Netto</button><button data-v="brutto">ist Brutto</button></div></div>
         <table class="simple" id="mr"></table></div>
-      <div class="card stack"><h3>🏷️ Rabatt</h3>
+      <div class="card stack"><h3>Rabatt</h3>
         <label class="field"><span>Preis in €</span><input type="text" inputmode="decimal" id="r1" value="59.99"></label>
         <label class="field"><span>Rabatt in %</span><input type="text" inputmode="decimal" id="r2" value="20"></label>
         <table class="simple" id="rr"></table></div>
-      <div class="card stack"><h3>🍽️ Rechnung teilen</h3>
+      <div class="card stack"><h3>Rechnung teilen</h3>
         <label class="field"><span>Rechnungsbetrag in €</span><input type="text" inputmode="decimal" id="t1" value="84.50"></label>
         <div class="grid two"><label class="field"><span>Trinkgeld %</span><input type="text" inputmode="decimal" id="t2" value="10"></label>
         <label class="field"><span>Personen</span><input type="number" id="t3" value="3" min="1"></label></div>
         <table class="simple" id="tr"></table></div>
-      <div class="card stack"><h3>📏 Einheiten</h3>
+      <div class="card stack"><h3>Einheiten</h3>
         <div class="row"><input type="text" inputmode="decimal" id="u1" value="1" style="width:100px"><select id="u2" style="flex:1"></select></div>
         <table class="simple" id="ur"></table></div>
-      <div class="card stack"><h3>📆 Datum</h3>
+      <div class="card stack"><h3>Datum</h3>
         <div class="grid two"><label class="field"><span>Von</span><input type="date" id="d1"></label><label class="field"><span>Bis</span><input type="date" id="d2"></label></div>
         <table class="simple" id="dr"></table>
         <hr><div class="row"><input type="date" id="d3"> + <input type="number" id="d4" value="30" style="width:80px"> Tage</div>

@@ -12,7 +12,6 @@ W.register({
         <button class="btn" id="gen" type="button">🎲 Neue Palette (Leertaste)</button><span class="spacer"></span>
         <button class="btn ghost small" id="cpAll" type="button">📋 Alle Hex-Codes</button><button class="btn ghost small" id="css" type="button">📋 CSS</button><button class="btn ghost small" id="png" type="button">⬇ PNG</button></div>
       <div class="swatches" id="sw"></div>
-      <small class="muted">Klick auf eine Farbe = Hex-Code kopieren · 🔒 = Farbe behalten</small>
     </div>
     <div class="grid two" style="margin-top:1rem">
       <div class="card stack"><h3>Kontrast prüfen</h3>

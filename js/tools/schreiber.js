@@ -71,7 +71,7 @@ W.register({
           <div class="row"><button class="btn" id="copy" type="button">📋 Kopieren</button><button class="btn ghost" id="toText" type="button">📝 In Text-Werkstatt prüfen</button><button class="btn ghost" id="toNote" type="button">🗒️ Als Notiz speichern</button></div>
         </div>
         <div class="card stack">
-          <h3>💡 Hook-Ideen-Generator</h3>
+          <h3>Hook-Ideen-Generator</h3>
           <div class="row"><input type="text" id="topic" placeholder="Thema, z. B. Zeitmanagement" style="flex:1"><button class="btn soft" id="gen" type="button">Ideen</button></div>
           <ul class="list" id="hooks"></ul>
         </div>

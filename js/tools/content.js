@@ -20,7 +20,7 @@ W.register({
       </div>
       <label class="field" style="margin-top:.7rem"><span>Notizen (Hook, Skript-Stichpunkte, Hashtags …)</span><textarea id="no" rows="2" style="min-height:60px"></textarea></label>
     </div>
-    <div class="row" style="margin-bottom:.8rem"><span class="muted" style="font-size:.85rem">Karten per Drag & Drop oder mit ← → verschieben</span><span class="spacer"></span>
+    <div class="row" style="margin-bottom:.8rem"><span class="spacer"></span>
       <select id="filter" style="width:auto"><option value="">Alle Plattformen</option>${PLAT.map(p => `<option>${p}</option>`).join('')}</select>
       <button class="btn ghost small" id="csv" type="button">⬇ CSV-Export</button></div>
     <div class="kanban" id="board"></div>`;

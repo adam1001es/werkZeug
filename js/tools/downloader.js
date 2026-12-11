@@ -12,12 +12,7 @@ W.register({
         <div class="row"><button class="btn" id="go" type="button">⬇ Herunterladen</button><button class="btn ghost" id="paste" type="button">📋 Einfügen</button></div>
         <div class="bar" id="bar" hidden><i></i></div>
         <div id="status" class="muted" style="font-size:.9rem"></div>
-        <div class="note warn" style="font-size:.85rem">
-          <b>Was geht – was nicht:</b> Dieses Werkzeug lädt Dateien, die unter einem <b>direkten Link</b> liegen (endet z. B. auf .mp4, .mp3, .jpg, .pdf).
-          Videos von YouTube, Instagram, TikTok & Co. können damit nicht geladen werden – das verbieten deren Nutzungsbedingungen, und die Plattformen sperren es technisch.
-          Nutze dafür die offiziellen Download-/Offline-Funktionen der Apps oder lade deine <b>eigenen</b> Inhalte im Kontobereich herunter („Daten exportieren“).
-        </div>
-        <div class="note" style="font-size:.85rem"><b>Tipp:</b> Ton aus einem gespeicherten Video holen? → <a href="#/konverter">MP3-Konverter</a></div>
+        <small class="muted">Nur direkte Datei-Links. Streaming- und Social-Media-Plattformen werden nicht unterstützt.</small>
       </div>
       <div class="card">
         <div class="row between"><h3>Verlauf</h3><button class="btn ghost small" id="clr" type="button">Leeren</button></div>
@@ -64,7 +59,7 @@ W.register({
       const url = $('#url').value.trim();
       if (!/^https?:\/\//i.test(url)) { W.toast('Bitte einen vollständigen Link mit https:// eingeben.'); return; }
       if (/youtube\.com|youtu\.be|instagram\.com|tiktok\.com|facebook\.com|twitter\.com|x\.com|spotify\.com|netflix\.com/i.test(url)) {
-        $('#status').innerHTML = '⚠️ Links von Streaming- und Social-Media-Plattformen werden nicht unterstützt (siehe Hinweis).';
+        $('#status').innerHTML = 'Streaming- und Social-Media-Links werden nicht unterstützt.';
         return;
       }
       if (ctrl) ctrl.abort();

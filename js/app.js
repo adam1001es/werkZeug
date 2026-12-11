@@ -3,7 +3,7 @@
   'use strict';
 
   const CATEGORIES = [
-    { id: 'medien', name: 'Medien & Musik', ico: '🎬' },
+    { id: 'medien', name: 'Medien & Musik' },
     { id: 'social', name: 'Social Media & Storytelling', ico: '📱' },
     { id: 'text', name: 'Text & Schreiben', ico: '✍️' },
     { id: 'orga', name: 'Organisation', ico: '🗂️' },
@@ -138,7 +138,7 @@
 
   function buildNav() {
     const nav = document.getElementById('nav');
-    let html = `<a class="nav-link" href="#/" data-id=""><span class="ico">🏠</span>Übersicht</a>`;
+    let html = `<a class="nav-link" href="#/" data-id=""><span class="ico">▦</span>Übersicht</a>`;
     for (const c of CATEGORIES) {
       const list = tools.filter(t => t.cat === c.id);
       if (!list.length) continue;
@@ -152,22 +152,19 @@
   function toolCard(t, favs) {
     const on = favs.includes(t.id);
     return `<a class="tool-card" href="#/${t.id}">
-      <button class="fav ${on ? 'on' : ''}" data-fav="${t.id}" title="${on ? 'Von Favoriten entfernen' : 'Zu Favoriten'}" type="button">${on ? '★' : '☆'}</button>
-      <span class="ico">${t.ico}</span><b>${esc(t.name)}</b><small class="muted">${esc(t.desc)}</small></a>`;
+      <button class="fav ${on ? 'on' : ''}" data-fav="${t.id}" title="${on ? 'Von Favoriten entfernen' : 'Zu Favoriten'}" aria-label="Favorit" type="button">${on ? '★' : '☆'}</button>
+      <span class="ico">${t.ico}</span><b>${esc(t.name)}</b></a>`;
   }
 
   function renderDashboard(view, query) {
     const favs = load('favs', []);
     const q = (query || '').trim().toLowerCase();
     const match = t => !q || (t.name + ' ' + t.desc + ' ' + (t.keywords || '')).toLowerCase().includes(q);
-    const h = new Date().getHours();
-    const greet = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 17 ? 'Hallo' : h < 22 ? 'Guten Abend' : 'Gute Nacht';
     let html = '';
     if (!q) {
-      html += `<div class="hero"><h2>${greet}! 👋</h2><p>Dein Werkzeugkasten für Medien, Social Media, Texte, Unterricht und Alltag – ${tools.length} Werkzeuge, alles läuft direkt in deinem Browser. Deine Daten bleiben auf deinem Gerät.</p></div>`;
       const favTools = favs.map(id => tools.find(t => t.id === id)).filter(Boolean);
       if (favTools.length) {
-        html += `<div class="dash-section"><h2>⭐ Favoriten</h2><div class="tool-grid">${favTools.map(t => toolCard(t, favs)).join('')}</div></div>`;
+        html += `<div class="dash-section"><h2>Favoriten</h2><div class="tool-grid">${favTools.map(t => toolCard(t, favs)).join('')}</div></div>`;
       }
     }
     let any = false;
@@ -175,7 +172,7 @@
       const list = tools.filter(t => t.cat === c.id && match(t));
       if (!list.length) continue;
       any = true;
-      html += `<div class="dash-section"><h2>${c.ico} ${esc(c.name)}</h2><div class="tool-grid">${list.map(t => toolCard(t, favs)).join('')}</div></div>`;
+      html += `<div class="dash-section"><h2>${esc(c.name)}</h2><div class="tool-grid">${list.map(t => toolCard(t, favs)).join('')}</div></div>`;
     }
     if (!any) html += `<div class="empty">Kein Werkzeug gefunden für „${esc(query)}“.</div>`;
     view.innerHTML = html;
@@ -205,7 +202,7 @@
       document.title = 'werkZeug – dein digitaler Werkzeugkasten';
       renderDashboard(view, document.getElementById('globalSearch').value);
     } else {
-      document.getElementById('pageTitle').textContent = tool.ico + ' ' + tool.name;
+      document.getElementById('pageTitle').textContent = tool.name;
       document.title = tool.name + ' · werkZeug';
       try {
         cleanup = tool.render(view) || null;

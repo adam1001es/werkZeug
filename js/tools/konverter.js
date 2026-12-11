@@ -60,7 +60,6 @@
       <div class="grid side">
         <div class="card stack">
           <div id="drop"></div>
-          <div class="note">Alles passiert <b>auf deinem Gerät</b> – nichts wird hochgeladen. Funktioniert mit MP4, MOV, WebM, M4A, WAV, OGG, MP3 u. v. m. (je nach Browser).</div>
           <div id="fileInfo" class="muted"></div>
         </div>
         <div class="card stack" id="editor" hidden>

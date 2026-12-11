@@ -103,8 +103,7 @@ W.register({
         p.innerHTML = `<div class="card stack"><div class="ampel" id="amp">🟢</div>
           <div class="meter-big"><i id="m" style="width:0"></i><i id="th" style="width:3px;background:var(--text);left:70%"></i></div>
           <label class="field"><span>Grenze: <b id="tv">70</b> % – darüber wird's rot</span><input type="range" id="t" min="10" max="100" value="70"></label>
-          <div class="row" style="justify-content:center"><button class="btn big" id="go" type="button">🎤 Mikrofon starten</button></div>
-          <p class="muted" style="font-size:.85rem;text-align:center">Der Ton wird nur gemessen, nicht aufgenommen oder gespeichert.</p></div>`;
+          <div class="row" style="justify-content:center"><button class="btn big" id="go" type="button">🎤 Mikrofon starten</button></div></div>`;
         let stream = null, raf = null, src = null, red = 0;
         const stop = () => { cancelAnimationFrame(raf); if (src) src.disconnect(); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
         $('#t').addEventListener('input', e => { $('#tv').textContent = e.target.value; $('#th').style.left = e.target.value + '%'; });

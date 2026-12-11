@@ -18,7 +18,6 @@ W.register({
           <div><small class="muted">Content-Ideen</small><span class="kpi">${count('content')}</span></div>
           <div><small class="muted">Speicher</small><span class="kpi" style="font-size:1.2rem">${W.fmtBytes(size)}</span></div>
         </div>
-        <div class="note">Alle Daten liegen <b>nur in diesem Browser</b> auf diesem Gerät. Wenn du den Browserverlauf/Websitedaten löschst, sind sie weg – mach ab und zu eine Sicherung!</div>
       </div>
       <div class="card stack">
         <h3>Sichern & Wiederherstellen</h3>

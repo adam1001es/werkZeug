@@ -38,7 +38,6 @@ W.register({
           <button class="btn ghost" id="svg" type="button">⬇ SVG (für Druck)</button>
           <button class="btn ghost" id="cp" type="button">📋 Bild kopieren</button>
         </div>
-        <p class="muted" style="font-size:.85rem">Tipp: Teste den Code immer mit dem Handy, bevor du ihn druckst. Bei Logo am besten „Sehr hoch“ wählen und starken Kontrast lassen.</p>
       </div>
     </div>`;
 

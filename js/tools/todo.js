@@ -41,7 +41,7 @@ W.register({
           <button class="btn danger small" data-a="del" type="button">✕</button></li>`;
       }).join('') : `<li class="empty">${list === 'Heute' ? 'Heute nichts fällig 🎉' : 'Keine Aufgaben.'}</li>`;
       W.save('todos:list', list);
-      document.getElementById('pageTitle').textContent = `✅ Aufgaben · ${open} offen`;
+      document.getElementById('pageTitle').textContent = `Aufgaben · ${open} offen`;
     }
     $('#add').addEventListener('click', () => {
       const title = $('#ti').value.trim(); if (!title) { $('#ti').focus(); return; }

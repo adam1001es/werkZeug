@@ -14,7 +14,6 @@ W.register({
           <button class="btn big ghost" id="pause" type="button" disabled>⏸ Pause</button>
         </div>
         <label class="row" style="justify-content:center"><input type="checkbox" id="ns" checked> Rauschunterdrückung & Echo-Filter</label>
-        <p class="muted" style="font-size:.85rem">Aufnahmen bleiben nur bis zum Schließen der Seite hier – lade sie herunter, um sie zu behalten.</p>
       </div>
       <div class="card"><h3>Aufnahmen</h3><ul class="list" id="list"><li class="empty">Noch nichts aufgenommen.</li></ul></div>
     </div>`;

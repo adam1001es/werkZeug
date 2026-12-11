@@ -21,11 +21,11 @@ W.register({
     </div></div>
     <div class="grid two">
       <div class="card">
-        <div class="row between"><h2 style="margin:0">📖 Struktur</h2><select id="struct" style="width:auto">${Object.keys(STRUCT).map(k => `<option ${k === data.struct ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+        <div class="row between"><h2 style="margin:0">Struktur</h2><select id="struct" style="width:auto">${Object.keys(STRUCT).map(k => `<option ${k === data.struct ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
         <div id="beats" style="margin-top:1rem"></div>
       </div>
       <div class="card">
-        <div class="row between"><h2 style="margin:0">🎞️ Storyboard</h2><span class="chip accent" id="total"></span></div>
+        <div class="row between"><h2 style="margin:0">Storyboard</h2><span class="chip accent" id="total"></span></div>
         <div id="scenes"></div>
         <button class="btn soft" id="addScene" type="button" style="margin-top:.8rem">＋ Szene hinzufügen</button>
       </div>

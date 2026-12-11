@@ -111,7 +111,7 @@ W.register({
         const asw = words.reduce((a, w) => a + syll(w), 0) / words.length;
         const f = Math.max(0, Math.min(100, Math.round(180 - asl - 58.5 * asw)));
         const lab = f >= 80 ? ['sehr leicht', 'ok'] : f >= 60 ? ['leicht', 'ok'] : f >= 50 ? ['mittel', 'warn'] : f >= 30 ? ['schwer', 'warn'] : ['sehr schwer', 'bad'];
-        $('#read').innerHTML = `<div class="row between"><span class="kpi">${f}</span><span class="chip">${lab[0]}</span></div><div class="bar ${lab[1]}"><i style="width:${f}%"></i></div><small class="muted">Flesch-Index (0 = schwer, 100 = leicht). Für Social Media & Schüler: 60+ anpeilen.</small>`;
+        $('#read').innerHTML = `<div class="row between"><span class="kpi">${f}</span><span class="chip">${lab[0]}</span></div><div class="bar ${lab[1]}"><i style="width:${f}%"></i></div><small class="muted">Flesch-Index 0–100</small>`;
       } else $('#read').innerHTML = '<small class="muted">Mindestens ein paar Sätze eingeben.</small>';
 
       $('#limits').innerHTML = LIMITS.map(([n, max]) => {
