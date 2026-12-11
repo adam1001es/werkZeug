@@ -1,6 +1,6 @@
 # werkZeug 🧰
 
-**Dein digitaler Werkzeugkasten im Browser:** 21 Werkzeuge für Medien, Social Media, Storytelling, Texte, Unterricht und Alltag.
+**Dein digitaler Werkzeugkasten im Browser:** 20 Werkzeuge für Medien, Social Media, Storytelling, Texte, Unterricht und Alltag.
 Alles läuft direkt im Browser – keine Anmeldung, kein Server, **deine Daten bleiben auf deinem Gerät**. Installierbar als App (PWA) und offline nutzbar.
 
 ## Werkzeuge
@@ -27,7 +27,6 @@ Alles läuft direkt im Browser – keine Anmeldung, kein Server, **deine Daten b
 | | 📊 Notenrechner | Notenschlüssel (mit Tendenzen), Nachschlagen, Durchschnitt & Verteilung |
 | 🧰 Alltag | ⏱️ Timer & Stoppuhr | Countdown mit Signal, Stoppuhr mit Runden, Pomodoro, Vollbild |
 | | 🧮 Alltagsrechner | Prozent, MwSt., Rabatt, Rechnung teilen, Einheiten, Tage zwischen Daten |
-| | 🔐 Passwort-Generator | Passwörter, Passphrasen, PINs mit sicherem Zufall |
 
 ## Starten
 
